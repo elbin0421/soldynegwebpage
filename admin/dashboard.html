@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLDYMEG — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="logo-hex">
+        <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+          <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#1E6CA8" opacity="0.9"/>
+          <polygon points="20,7 31,13 31,27 20,33 9,27 9,13" fill="#080E16"/>
+          <circle cx="20" cy="20" r="6" fill="#1E6CA8"/>
+          <circle cx="20" cy="20" r="3" fill="#E8F0F5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="sidebar-brand">SOLDYMEG</div>
+        <div class="sidebar-sub">Panel Admin</div>
+      </div>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Principal</div>
+    <a href="#" class="nav-item active" data-section="dashboard">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+        <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+      </svg>
+      <span>Dashboard</span>
+    </a>
+    <a href="#" class="nav-item" data-section="cotizaciones">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+      </svg>
+      <span>Cotizaciones</span>
+      <span class="nav-badge" id="badge-cotizaciones">0</span>
+    </a>
+    <a href="#" class="nav-item" data-section="clientes">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+      </svg>
+      <span>Clientes</span>
+    </a>
+    <a href="#" class="nav-item" data-section="visitas">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/>
+        <line x1="6" y1="20" x2="6" y2="14"/>
+      </svg>
+      <span>Analítica</span>
+    </a>
+
+    <div class="nav-section-label">Contenido</div>
+    <a href="#" class="nav-item" data-section="contenido-hero">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </svg>
+      <span>Hero / Inicio</span>
+    </a>
+    <a href="#" class="nav-item" data-section="contenido-servicios">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+      </svg>
+      <span>Servicios</span>
+    </a>
+    <a href="#" class="nav-item" data-section="contenido-nosotros">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <span>Nosotros</span>
+    </a>
+    <a href="#" class="nav-item" data-section="contenido-proceso">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+      </svg>
+      <span>Proceso</span>
+    </a>
+    <a href="#" class="nav-item" data-section="contenido-contacto">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.98 2.18 2 2 0 012.95.18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.09-1.09a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+      </svg>
+      <span>Contacto</span>
+    </a>
+    <a href="#" class="nav-item" data-section="galeria">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21 15 16 10 5 21"/>
+      </svg>
+      <span>Galería</span>
+      <span class="nav-badge" id="badge-galeria">0</span>
+    </a>
+    <a href="#" class="nav-item" data-section="galeria2">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21 15 16 10 5 21"/>
+        <line x1="12" y1="1" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="23"/>
+      </svg>
+      <span>Galería Nosotros</span>
+      <span class="nav-badge" id="badge-galeria2">0</span>
+    </a>
+    <a href="#" class="nav-item" data-section="clientes-logos">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+        <line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/>
+      </svg>
+      <span>Clientes</span>
+      <span class="nav-badge" id="badge-clientes">0</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-user">
+    <div class="user-avatar" id="user-avatar">A</div>
+    <div class="user-info">
+      <div class="user-name" id="user-name">Administrador</div>
+      <div class="user-role" id="user-role">superadmin</div>
+    </div>
+    <button class="logout-btn" id="logout-btn" title="Cerrar sesión">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+        <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+    </button>
+  </div>
+</aside>
+
+<!-- ── MAIN CONTENT ── -->
+<div class="main-wrap" id="mainWrap">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <div class="page-breadcrumb">
+        <span class="breadcrumb-root">Admin</span>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current" id="breadcrumbCurrent">Dashboard</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-time" id="topbarTime">--:--</div>
+      <a href="../index.html" target="_blank" class="topbar-btn" title="Ver sitio">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+          <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+      </a>
+      <div class="topbar-user">
+        <div class="user-dot"></div>
+        <span id="topbar-username">Admin</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content area -->
+  <main class="content-area" id="contentArea">
+
+    <!-- ══ DASHBOARD ══════════════════════════════════════════ -->
+    <div class="section-pane active" id="pane-dashboard">
+      <div class="pane-header">
+        <div class="pane-title-wrap">
+          <div class="pane-label">Resumen General</div>
+          <h1 class="pane-title">Dashboard</h1>
+        </div>
+        <button class="btn-refresh" onclick="loadDashboard()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/>
+          </svg>
+          Actualizar
+        </button>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid" id="kpiGrid">
+        <div class="kpi-card kpi--blue">
+          <div class="kpi-icon">📋</div>
+          <div class="kpi-data">
+            <div class="kpi-number" id="kpi-cotizaciones">—</div>
+            <div class="kpi-label">Cotizaciones Totales</div>
+          </div>
+          <div class="kpi-trend" id="kpi-trend-cot">
+            <span class="trend-new" id="kpi-cot-nuevas">0 nuevas</span>
+          </div>
+        </div>
+        <div class="kpi-card kpi--green">
+          <div class="kpi-icon">👥</div>
+          <div class="kpi-data">
+            <div class="kpi-number" id="kpi-clientes">—</div>
+            <div class="kpi-label">Clientes Registrados</div>
+          </div>
+        </div>
+        <div class="kpi-card kpi--chrome">
+          <div class="kpi-icon">👁</div>
+          <div class="kpi-data">
+            <div class="kpi-number" id="kpi-visitas">—</div>
+            <div class="kpi-label">Visitas (30 días)</div>
+          </div>
+        </div>
+        <div class="kpi-card kpi--orange">
+          <div class="kpi-icon">🔔</div>
+          <div class="kpi-data">
+            <div class="kpi-number" id="kpi-pendientes">—</div>
+            <div class="kpi-label">En Revisión</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent + Chart row -->
+      <div class="dash-grid">
+        <!-- Recent cotizaciones -->
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <span class="dash-card-title">Cotizaciones Recientes</span>
+            <a href="#" class="dash-card-link" data-section="cotizaciones">Ver todas →</a>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="recentTable">
+              <thead>
+                <tr>
+                  <th>#</th><th>Cliente</th><th>Servicio</th><th>Estado</th><th>Fecha</th>
+                </tr>
+              </thead>
+              <tbody id="recentBody">
+                <tr><td colspan="5" class="table-empty">Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Visitas por dispositivo -->
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <span class="dash-card-title">Visitas por Dispositivo</span>
+            <span class="dash-card-sub" id="visitasPeriodo">Últimos 30 días</span>
+          </div>
+          <div class="device-chart" id="deviceChart">
+            <div class="device-bar-wrap" id="deviceBars">
+              <div class="chart-loading">Cargando...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ COTIZACIONES ═══════════════════════════════════════ -->
+    <div class="section-pane" id="pane-cotizaciones">
+      <div class="pane-header">
+        <div class="pane-title-wrap">
+          <div class="pane-label">Gestión</div>
+          <h1 class="pane-title">Cotizaciones</h1>
+        </div>
+        <div class="pane-actions">
+          <select class="filter-select" id="filterEstado" onchange="loadCotizaciones()">
+            <option value="">Todos los estados</option>
+            <option value="nueva">Nueva</option>
+            <option value="en_revision">En Revisión</option>
+            <option value="cotizada">Cotizada</option>
+            <option value="aprobada">Aprobada</option>
+            <option value="rechazada">Rechazada</option>
+            <option value="completada">Completada</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap full">
+        <table class="data-table" id="cotizacionesTable">
+          <thead>
+            <tr>
+              <th>#</th><th>Cliente</th><th>Empresa</th><th>Servicio</th>
+              <th>Presupuesto</th><th>Estado</th><th>Fecha</th><th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="cotizacionesBody">
+            <tr><td colspan="8" class="table-empty">Cargando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ CLIENTES ═══════════════════════════════════════════ -->
+    <div class="section-pane" id="pane-clientes">
+      <div class="pane-header">
+        <div class="pane-title-wrap">
+          <div class="pane-label">Base de Datos</div>
+          <h1 class="pane-title">Clientes</h1>
+        </div>
+        <div class="pane-actions">
+          <input type="text" class="search-input" id="searchClientes" placeholder="Buscar cliente..." oninput="searchClientes()">
+        </div>
+      </div>
+      <div class="table-wrap full">
+        <table class="data-table">
+          <thead>
+            <tr><th>#</th><th>Nombre</th><th>Empresa</th><th>Email</th><th>Teléfono</th><th>Ciudad</th><th>Cotizaciones</th><th>Registro</th></tr>
+          </thead>
+          <tbody id="clientesBody">
+            <tr><td colspan="8" class="table-empty">Cargando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ ANALÍTICA ══════════════════════════════════════════ -->
+    <div class="section-pane" id="pane-visitas">
+      <div class="pane-header">
+        <div class="pane-title-wrap">
+          <div class="pane-label">Métricas</div>
+          <h1 class="pane-title">Analítica de Visitas</h1>
+        </div>
+        <div class="pane-actions">
+          <select class="filter-select" id="visitasDias" onchange="loadVisitas()">
+            <option value="7">Últimos 7 días</option>
+            <option value="30" selected>Últimos 30 días</option>
+            <option value="90">Últimos 90 días</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card kpi--blue">
+          <div class="kpi-icon">📊</div>
+          <div class="kpi-data">
+            <div class="kpi-number" id="vis-total">—</div>
+            <div class="kpi-label">Total Visitas</div>
+          </div>
+        </div>
+        <div class="kpi-card kpi--green">
+          <div class="kpi-icon">🧑</div>
+          <div class="kpi-data">
+            <div class="kpi-number" id="vis-unicos">—</div>
+            <div class="kpi-label">Visitantes Únicos</div>
+          </div>
+        </div>
+        <div class="kpi-card kpi--chrome">
+          <div class="kpi-icon">🔗</div>
+          <div class="kpi-data">
+            <div class="kpi-number" id="vis-sesiones">—</div>
+            <div class="kpi-label">Sesiones</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-header"><span class="dash-card-title">Visitas por Día</span></div>
+          <div class="bar-chart-wrap" id="visBarChart">
+            <div class="chart-loading">Cargando...</div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header"><span class="dash-card-title">Páginas más visitadas</span></div>
+          <div id="paginasTop"><div class="chart-loading">Cargando...</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ CONTENIDO: HERO ════════════════════════════════════ -->
+    <div class="section-pane" id="pane-contenido-hero">
+      <div class="pane-header">
+        <div class="pane-title-wrap">
+          <div class="pane-label">Editor de Contenido</div>
+          <h1 class="pane-title">Sección Hero</h1>
+        </div>
+      </div>
+      <div class="editor-grid" id="editor-hero"></div>
+    </div>
+
+    <!-- ══ CONTENIDO: SERVICIOS ══════════════════════════════ -->
+    <div class="section-pane" id="pane-contenido-servicios">
+      <div class="pane-header">
+        <div class="pane-title-wrap">
+          <div class="pane-label">Editor de Contenido</div>
+          <h1 class="pane-title">Servicios</h1>
+        </div>
+      </div>
+      <div id="editor-servicios"></div>
+    </div>
+
+    <!-- ══ CONTENIDO: NOSOTROS ═══════════════════════════════ -->
+    <div class="section-pane" id="pane-contenido-nosotros">
+      <div class="pane-header">
+        <div class="pane-title-wrap">
+          <div class="pane-label">Editor de Contenido</div>
+          <h1 class="pane-title">Nosotros</h1>
+        </div>
+      </div>
+      <div class="editor-grid" id="editor-nosotros"></div>
+    </div>
+
+    <!-- ══ CONTENIDO: PROCESO ════════════════════════════════ -->
+    <div class="section-pane" id="pane-contenido-proceso">
+      <div class="pane-header">
+        <div class="pane-title-wrap">
+          <div class="pane-label">Editor de Contenido</div>
+          <h1 class="pane-title">Proceso de Trabajo</h1>
+        </div>
+      </div>
+      <div id="editor-proceso"></div>
+    </div>
+
+    <!-- ══ CONTENIDO: CONTACTO ═══════════════════════════════ -->
+    <div class="section-pane" id="pane-contenido-contacto">
+      <div class="pane-header">
+        <div class="pane-title-wrap">
+          <div class="pane-label">Editor de Contenido</div>
+          <h1 class="pane-title">Contacto / CTA</h1>
+        </div>
+      </div>
+      <div class="editor-grid" id="editor-contacto"></div>
+    </div>
+
+    <!-- ══ GALERÍA ════════════════════════════════════════════ -->
+    <div class="section-pane" id="pane-galeria">
+      <div class="pane-header">
+        <div class="pane-title-wrap">
+          <div class="pane-label">Gestión de Imágenes</div>
+          <h1 class="pane-title">Galería</h1>
+        </div>
+        <div class="pane-actions">
+          <span class="gallery-stat" id="galStat">— fotos</span>
+          <button class="btn-primary" id="btnAbrirUpload">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Subir fotos
+          </button>
+        </div>
+      </div>
+
+      <!-- Upload panel (oculto por defecto) -->
+      <div class="gal-upload-panel" id="galUploadPanel" style="display:none">
+        <div class="gal-drop" id="galDrop">
+          <input type="file" id="galFileInput" multiple accept="image/jpeg,image/png,image/webp">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent-bright)" stroke-width="1.5">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <p>Arrastra fotos aquí o <strong>haz clic</strong></p>
+          <p class="gal-drop-sub">JPG · PNG · WEBP · Máx 10 MB c/u</p>
+        </div>
+        <div class="gal-file-list" id="galFileList"></div>
+        <div class="gal-upload-actions">
+          <button class="btn-secondary" onclick="document.getElementById('galUploadPanel').style.display='none'">Cancelar</button>
+          <button class="btn-primary" id="btnSubirFotos">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Subir ahora
+          </button>
+        </div>
+        <div class="gal-progress-wrap" id="galProgressWrap" style="display:none">
+          <div class="gal-progress-bar" id="galProgressBar"></div>
+          <span class="gal-progress-label" id="galProgressLabel">Subiendo...</span>
+        </div>
+      </div>
+
+      <!-- Grid de fotos -->
+      <div class="gal-grid" id="galGrid">
+        <div class="gal-loading" id="galLoading">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--steel)" stroke-width="2" class="spin">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+          Cargando galería...
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ GALERÍA NOSOTROS ══════════════════════════════════ -->
+    <div class="section-pane" id="pane-galeria2">
+      <div class="pane-header">
+        <div class="pane-title-wrap">
+          <div class="pane-label">Sección Nosotros</div>
+          <h1 class="pane-title">Galería Nosotros</h1>
+        </div>
+        <div class="pane-actions">
+          <span class="gallery-stat" id="g2Stat">— fotos</span>
+          <button class="btn-primary" id="btnAbrirUpload2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Subir fotos
+          </button>
+        </div>
+      </div>
+
+      <!-- Upload panel (oculto por defecto) -->
+      <div class="gal-upload-panel" id="g2UploadPanel" style="display:none">
+        <div class="gal-drop" id="g2Drop">
+          <input type="file" id="g2FileInput" multiple accept="image/jpeg,image/png,image/webp">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent-bright)" stroke-width="1.5">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <p>Arrastra fotos aquí o <strong>haz clic</strong></p>
+          <p class="gal-drop-sub">JPG · PNG · WEBP · Máx 10 MB c/u</p>
+        </div>
+        <div class="gal-file-list" id="g2FileList"></div>
+        <div class="gal-upload-actions">
+          <button class="btn-secondary" onclick="document.getElementById('g2UploadPanel').style.display='none'">Cancelar</button>
+          <button class="btn-primary" id="btnSubirFotos2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Subir ahora
+          </button>
+        </div>
+        <div class="gal-progress-wrap" id="g2ProgressWrap" style="display:none">
+          <div class="gal-progress-bar" id="g2ProgressBar"></div>
+          <span class="gal-progress-label" id="g2ProgressLabel">Subiendo...</span>
+        </div>
+      </div>
+
+      <!-- Grid de fotos -->
+      <div class="gal-grid" id="g2Grid">
+        <div class="gal-loading" id="g2Loading">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--steel)" stroke-width="2" class="spin">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+          Cargando galería...
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ NUESTROS CLIENTES ════════════════════════════════ -->
+    <div class="section-pane" id="pane-clientes-logos">
+      <div class="pane-header">
+        <div class="pane-title-wrap">
+          <div class="pane-label">Sección Nuestros Clientes</div>
+          <h1 class="pane-title">Clientes</h1>
+        </div>
+        <div class="pane-actions">
+          <span class="gallery-stat" id="clStat">— logos</span>
+          <button class="btn-primary" id="btnAbrirUploadCl">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Agregar cliente
+          </button>
+        </div>
+      </div>
+
+      <!-- Upload panel -->
+      <div class="gal-upload-panel" id="clUploadPanel" style="display:none">
+        <div class="gal-drop" id="clDrop">
+          <input type="file" id="clFileInput" multiple accept="image/jpeg,image/png,image/webp,image/svg+xml">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent-bright)" stroke-width="1.5">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <p>Arrastra logos aquí o <strong>haz clic</strong></p>
+          <p class="gal-drop-sub">JPG · PNG · WEBP · SVG · Máx 5 MB c/u</p>
+        </div>
+        <div class="gal-file-list" id="clFileList"></div>
+        <div class="gal-upload-actions">
+          <button class="btn-secondary" onclick="document.getElementById('clUploadPanel').style.display='none'">Cancelar</button>
+          <button class="btn-primary" id="btnSubirLogos">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Subir logos
+          </button>
+        </div>
+        <div class="gal-progress-wrap" id="clProgressWrap" style="display:none">
+          <div class="gal-progress-bar" id="clProgressBar"></div>
+          <span class="gal-progress-label" id="clProgressLabel">Subiendo...</span>
+        </div>
+      </div>
+
+      <!-- Grid de logos -->
+      <div class="gal-grid" id="clGrid">
+        <div class="gal-loading">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--steel)" stroke-width="2" class="spin">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+          Cargando clientes...
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── MODAL DETALLE COTIZACIÓN ── -->
+<div class="modal-overlay" id="modalOverlay" style="display:none;">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Detalle de Cotización</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody">Cargando...</div>
+    <div class="modal-footer">
+      <select class="filter-select" id="modalEstado">
+        <option value="nueva">Nueva</option>
+        <option value="en_revision">En Revisión</option>
+        <option value="cotizada">Cotizada</option>
+        <option value="aprobada">Aprobada</option>
+        <option value="rechazada">Rechazada</option>
+        <option value="completada">Completada</option>
+      </select>
+      <textarea class="modal-notes" id="modalNotas" placeholder="Notas internas..." rows="3"></textarea>
+      <div class="modal-footer-btns">
+        <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+        <button class="btn-save" onclick="saveCotizacion()">Guardar Cambios</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<script src="../js/dashboard.js"></script>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   GALERÍA NOSOTROS — mismo patrón que galeria original
+   API: ../backend/api/galeria2.php
+══════════════════════════════════════════════════════ */
+
+const API2 = '../backend/api/galeria2.php';
+let g2Fotos    = [];
+let g2Iniciada = false;
+
+// Registrar en el router del dashboard
+(function() {
+  // Esperar a que dashboard.js defina sectionLoaders
+  const orig = window.sectionLoaders;
+  document.querySelectorAll('.nav-item[data-section="galeria2"]').forEach(el => {
+    el.addEventListener('click', () => {
+      if (!g2Iniciada) { iniciarG2UI(); g2Iniciada = true; }
+      fetchG2();
+    });
+  });
+})();
+
+// ── Inicializar UI (solo una vez) ─────────────────────────
+function iniciarG2UI() {
+  const btnAbrir  = document.getElementById('btnAbrirUpload2');
+  const panel     = document.getElementById('g2UploadPanel');
+  const drop      = document.getElementById('g2Drop');
+  const fileInput = document.getElementById('g2FileInput');
+  const fileList  = document.getElementById('g2FileList');
+  const btnSubir  = document.getElementById('btnSubirFotos2');
+
+  btnAbrir.addEventListener('click', () => {
+    panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+  });
+
+  ['dragenter','dragover'].forEach(e =>
+    drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('drag'); })
+  );
+  ['dragleave','drop'].forEach(e =>
+    drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('drag'); })
+  );
+  drop.addEventListener('drop', e => {
+    fileInput.files = e.dataTransfer.files;
+    g2ActualizarLista();
+  });
+  fileInput.addEventListener('change', g2ActualizarLista);
+
+  function g2ActualizarLista() {
+    const files = Array.from(fileInput.files);
+    fileList.textContent = files.length
+      ? `${files.length} archivo(s): ${files.map(f => f.name).join(', ')}`
+      : '';
+  }
+
+  btnSubir.addEventListener('click', g2SubirFotos);
+}
+
+// ── Fetch fotos ───────────────────────────────────────────
+async function fetchG2() {
+  const grid = document.getElementById('g2Grid');
+  grid.innerHTML = `
+    <div class="gal-loading">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--steel)" stroke-width="2" class="spin">
+        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+      </svg>
+      Cargando galería...
+    </div>`;
+
+  try {
+    const res  = await fetch(`${API2}?accion=listar`, { headers: authHeaders() });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error);
+    g2Fotos = data.data.fotos || [];
+    renderG2();
+    const total = g2Fotos.length;
+    document.getElementById('g2Stat').textContent = `${total} foto${total !== 1 ? 's' : ''}`;
+    const badge = document.getElementById('badge-galeria2');
+    if (badge) { badge.textContent = total; badge.style.display = total ? '' : 'none'; }
+  } catch(err) {
+    grid.innerHTML = `<div class="gal-loading" style="color:var(--red)">Error al cargar: ${escHtml(err.message)}</div>`;
+  }
+}
+
+// ── Render grid ───────────────────────────────────────────
+function renderG2() {
+  const grid = document.getElementById('g2Grid');
+
+  if (!g2Fotos.length) {
+    grid.innerHTML = `
+      <div class="gal-loading">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--steel)" stroke-width="1.2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+        No hay fotos todavía. ¡Sube la primera!
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = g2Fotos.map((foto, i) => `
+    <div class="gal-card" data-index="${i}">
+      <div class="gal-card-img">
+        <img src="../${escAttr(foto.src)}?t=${Date.now()}" alt="${escAttr(foto.caption || foto.nombre)}" loading="lazy">
+        <div class="gal-card-overlay">
+          <button class="gal-overlay-btn" onclick="g2AbrirLightbox(${i})" title="Ver">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+          <button class="gal-overlay-btn del" onclick="g2EliminarFoto('${escAttr(foto.nombre)}')" title="Eliminar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>
+              <path d="M9 6V4h6v2"/>
+            </svg>
+          </button>
+        </div>
+        <div class="gal-slot-badge">${escHtml(foto.nombre.replace(/\.[^.]+$/, ''))}</div>
+      </div>
+      <div class="gal-card-body">
+        <div class="gal-card-meta">${escHtml(foto.size)} · ${escHtml(foto.fecha)}</div>
+        <textarea class="gal-caption-input"
+          rows="2"
+          placeholder="Descripción para el carrusel..."
+          data-file="${escAttr(foto.nombre)}"
+          onblur="g2GuardarCaption(this)"
+        >${escHtml(foto.caption)}</textarea>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── Subir fotos ───────────────────────────────────────────
+async function g2SubirFotos() {
+  const fileInput    = document.getElementById('g2FileInput');
+  const progressWrap = document.getElementById('g2ProgressWrap');
+  const progressBar  = document.getElementById('g2ProgressBar');
+  const progressLbl  = document.getElementById('g2ProgressLabel');
+  const btnSubir     = document.getElementById('btnSubirFotos2');
+
+  if (!fileInput.files.length) { showToast('Selecciona al menos una foto', 'error'); return; }
+
+  const formData = new FormData();
+  Array.from(fileInput.files).forEach(f => formData.append('fotos[]', f));
+  formData.append('accion', 'subir');
+
+  btnSubir.disabled = true;
+  progressWrap.style.display = 'block';
+  progressBar.style.width    = '0%';
+  progressLbl.textContent    = 'Subiendo...';
+
+  const xhr = new XMLHttpRequest();
+  xhr.open('POST', `${API2}?accion=subir`);
+  xhr.setRequestHeader('Authorization', `Bearer ${getToken()}`);
+
+  xhr.upload.onprogress = e => {
+    if (e.lengthComputable) {
+      const pct = Math.round((e.loaded / e.total) * 100);
+      progressBar.style.width = pct + '%';
+      progressLbl.textContent = `Subiendo... ${pct}%`;
+    }
+  };
+
+  xhr.onload = async () => {
+    btnSubir.disabled = false;
+    try {
+      const raw  = xhr.responseText.trim().replace(/^\uFEFF/, '');
+      const data = JSON.parse(raw);
+      if (data.success) {
+        showToast(`✅ ${data.mensaje}`, 'success');
+        fileInput.value = '';
+        document.getElementById('g2FileList').textContent = '';
+        document.getElementById('g2UploadPanel').style.display = 'none';
+        await fetchG2();
+      } else {
+        showToast(`❌ ${data.error || 'Error desconocido'}`, 'error');
+      }
+    } catch(e) {
+      console.error('Respuesta no-JSON:', xhr.responseText);
+      showToast(`Error al procesar respuesta (status ${xhr.status})`, 'error');
+    }
+    setTimeout(() => { progressWrap.style.display = 'none'; progressBar.style.width = '0%'; }, 1500);
+  };
+
+  xhr.onerror = () => {
+    btnSubir.disabled = false;
+    showToast('Error de red al subir', 'error');
+    progressWrap.style.display = 'none';
+  };
+
+  xhr.send(formData);
+}
+
+// ── Guardar caption ───────────────────────────────────────
+async function g2GuardarCaption(textarea) {
+  const archivo = textarea.dataset.file;
+  const caption = textarea.value.trim();
+  try {
+    const res  = await fetch(`${API2}?accion=caption`, {
+      method: 'POST', headers: authHeaders(),
+      body: JSON.stringify({ archivo, caption }),
+    });
+    const data = await res.json();
+    if (data.success) {
+      showToast('Descripción guardada', 'success');
+      const foto = g2Fotos.find(f => f.nombre === archivo);
+      if (foto) foto.caption = caption;
+    } else {
+      showToast('Error al guardar: ' + data.error, 'error');
+    }
+  } catch { showToast('Error de red', 'error'); }
+}
+
+// ── Eliminar foto ─────────────────────────────────────────
+async function g2EliminarFoto(nombre) {
+  if (!confirm(`¿Eliminar "${nombre}"? Esta acción no se puede deshacer.`)) return;
+  try {
+    const res  = await fetch(`${API2}?file=${encodeURIComponent(nombre)}`, {
+      method: 'DELETE', headers: authHeaders(),
+    });
+    const data = await res.json();
+    if (data.success) {
+      showToast('🗑 Foto eliminada', 'success');
+      g2Fotos = g2Fotos.filter(f => f.nombre !== nombre);
+      renderG2();
+      const total = g2Fotos.length;
+      document.getElementById('g2Stat').textContent = `${total} foto${total !== 1 ? 's' : ''}`;
+      const badge = document.getElementById('badge-galeria2');
+      if (badge) badge.textContent = total;
+    } else {
+      showToast('Error: ' + data.error, 'error');
+    }
+  } catch { showToast('Error de red', 'error'); }
+}
+
+// ── Lightbox ──────────────────────────────────────────────
+function g2AbrirLightbox(index) {
+  const foto = g2Fotos[index];
+  if (!foto) return;
+  let lb = document.getElementById('g2Lightbox');
+  if (!lb) {
+    lb = document.createElement('div');
+    lb.id = 'g2Lightbox';
+    lb.className = 'gal-lightbox';
+    lb.innerHTML = `
+      <button class="gal-lb-close" onclick="g2CerrarLightbox()">✕</button>
+      <img id="g2LbImg" src="" alt="">
+    `;
+    lb.addEventListener('click', e => { if (e.target === lb) g2CerrarLightbox(); });
+    document.body.appendChild(lb);
+  }
+  document.getElementById('g2LbImg').src = `../${foto.src}`;
+  document.getElementById('g2LbImg').alt = foto.caption || foto.nombre;
+  requestAnimationFrame(() => lb.classList.add('open'));
+}
+
+function g2CerrarLightbox() {
+  const lb = document.getElementById('g2Lightbox');
+  if (lb) lb.classList.remove('open');
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') g2CerrarLightbox(); });
+</script>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   NUESTROS CLIENTES — logos
+   API: ../backend/api/clientes_logos.php
+══════════════════════════════════════════════════════ */
+
+const API_CL   = '../backend/api/clientes_logos.php';
+let clLogos    = [];
+let clIniciada = false;
+
+// Activar al hacer clic en el nav
+document.querySelectorAll('.nav-item[data-section="clientes-logos"]').forEach(el => {
+  el.addEventListener('click', () => {
+    if (!clIniciada) { clIniciarUI(); clIniciada = true; }
+    clFetch();
+  });
+});
+
+// ── Inicializar UI ────────────────────────────────────────
+function clIniciarUI() {
+  const btnAbrir  = document.getElementById('btnAbrirUploadCl');
+  const panel     = document.getElementById('clUploadPanel');
+  const drop      = document.getElementById('clDrop');
+  const fileInput = document.getElementById('clFileInput');
+  const fileList  = document.getElementById('clFileList');
+  const btnSubir  = document.getElementById('btnSubirLogos');
+
+  btnAbrir.addEventListener('click', () => {
+    panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+  });
+
+  ['dragenter','dragover'].forEach(e =>
+    drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('drag'); })
+  );
+  ['dragleave','drop'].forEach(e =>
+    drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('drag'); })
+  );
+  drop.addEventListener('drop', e => {
+    fileInput.files = e.dataTransfer.files;
+    clActualizarLista();
+  });
+  fileInput.addEventListener('change', clActualizarLista);
+
+  function clActualizarLista() {
+    const files = Array.from(fileInput.files);
+    fileList.textContent = files.length
+      ? `${files.length} archivo(s): ${files.map(f => f.name).join(', ')}`
+      : '';
+  }
+
+  btnSubir.addEventListener('click', clSubir);
+}
+
+// ── Fetch ─────────────────────────────────────────────────
+async function clFetch() {
+  const grid = document.getElementById('clGrid');
+  grid.innerHTML = `
+    <div class="gal-loading">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--steel)" stroke-width="2" class="spin">
+        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+      </svg>
+      Cargando clientes...
+    </div>`;
+  try {
+    const res  = await fetch(`${API_CL}?accion=listar`, { headers: authHeaders() });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error);
+    clLogos = data.data.clientes || [];
+    clRender();
+    const total = clLogos.length;
+    document.getElementById('clStat').textContent = `${total} logo${total !== 1 ? 's' : ''}`;
+    const badge = document.getElementById('badge-clientes');
+    if (badge) { badge.textContent = total; badge.style.display = total ? '' : 'none'; }
+  } catch(err) {
+    grid.innerHTML = `<div class="gal-loading" style="color:var(--red)">Error: ${escHtml(err.message)}</div>`;
+  }
+}
+
+// ── Render grid ───────────────────────────────────────────
+function clRender() {
+  const grid = document.getElementById('clGrid');
+  if (!clLogos.length) {
+    grid.innerHTML = `
+      <div class="gal-loading">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--steel)" stroke-width="1.2">
+          <rect x="2" y="7" width="20" height="14" rx="2"/>
+          <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+        </svg>
+        No hay clientes todavía. ¡Agrega el primero!
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = clLogos.map((c, i) => `
+    <div class="gal-card" data-index="${i}">
+      <div class="gal-card-img" style="background:var(--navy-mid);display:flex;align-items:center;justify-content:center;padding:16px;">
+        <img src="../${escAttr(c.src)}?t=${Date.now()}"
+          alt="${escAttr(c.nombre)}"
+          loading="lazy"
+          style="max-height:80px;max-width:100%;object-fit:contain;filter:grayscale(0.3);">
+        <div class="gal-card-overlay">
+          <button class="gal-overlay-btn del" onclick="clEliminar('${escAttr(c.archivo)}')" title="Eliminar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>
+              <path d="M9 6V4h6v2"/>
+            </svg>
+          </button>
+        </div>
+        <div class="gal-slot-badge">${escHtml(c.archivo.replace(/\.[^.]+$/,''))}</div>
+      </div>
+      <div class="gal-card-body">
+        <div class="gal-card-meta">${escHtml(c.size)} · ${escHtml(c.fecha)}</div>
+        <input
+          type="text"
+          class="gal-caption-input"
+          placeholder="Nombre de la empresa..."
+          value="${escAttr(c.nombre)}"
+          data-file="${escAttr(c.archivo)}"
+          onblur="clGuardarNombre(this)"
+          style="resize:none;height:auto;padding:6px 8px;">
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── Subir logos ───────────────────────────────────────────
+async function clSubir() {
+  const fileInput    = document.getElementById('clFileInput');
+  const progressWrap = document.getElementById('clProgressWrap');
+  const progressBar  = document.getElementById('clProgressBar');
+  const progressLbl  = document.getElementById('clProgressLabel');
+  const btnSubir     = document.getElementById('btnSubirLogos');
+
+  if (!fileInput.files.length) { showToast('Selecciona al menos un logo', 'error'); return; }
+
+  const formData = new FormData();
+  Array.from(fileInput.files).forEach(f => formData.append('logos[]', f));
+
+  btnSubir.disabled = true;
+  progressWrap.style.display = 'block';
+  progressBar.style.width    = '0%';
+  progressLbl.textContent    = 'Subiendo...';
+
+  const xhr = new XMLHttpRequest();
+  xhr.open('POST', `${API_CL}?accion=subir`);
+  xhr.setRequestHeader('Authorization', `Bearer ${getToken()}`);
+
+  xhr.upload.onprogress = e => {
+    if (e.lengthComputable) {
+      const pct = Math.round((e.loaded / e.total) * 100);
+      progressBar.style.width = pct + '%';
+      progressLbl.textContent = `Subiendo... ${pct}%`;
+    }
+  };
+
+  xhr.onload = async () => {
+    btnSubir.disabled = false;
+    try {
+      const data = JSON.parse(xhr.responseText.trim().replace(/^\uFEFF/, ''));
+      if (data.success) {
+        showToast(`✅ ${data.mensaje}`, 'success');
+        fileInput.value = '';
+        document.getElementById('clFileList').textContent = '';
+        document.getElementById('clUploadPanel').style.display = 'none';
+        await clFetch();
+      } else {
+        showToast(`❌ ${data.error || 'Error'}`, 'error');
+      }
+    } catch(e) {
+      showToast(`Error al procesar respuesta`, 'error');
+    }
+    setTimeout(() => { progressWrap.style.display = 'none'; progressBar.style.width = '0%'; }, 1500);
+  };
+
+  xhr.onerror = () => { btnSubir.disabled = false; showToast('Error de red', 'error'); progressWrap.style.display = 'none'; };
+  xhr.send(formData);
+}
+
+// ── Guardar nombre empresa ────────────────────────────────
+async function clGuardarNombre(input) {
+  const archivo = input.dataset.file;
+  const nombre  = input.value.trim();
+  try {
+    const res  = await fetch(`${API_CL}?accion=actualizar`, {
+      method: 'POST', headers: authHeaders(),
+      body: JSON.stringify({ archivo, nombre }),
+    });
+    const data = await res.json();
+    if (data.success) {
+      showToast('Nombre guardado', 'success');
+      const c = clLogos.find(x => x.archivo === archivo);
+      if (c) c.nombre = nombre;
+    } else {
+      showToast('Error: ' + data.error, 'error');
+    }
+  } catch { showToast('Error de red', 'error'); }
+}
+
+// ── Eliminar ──────────────────────────────────────────────
+async function clEliminar(archivo) {
+  if (!confirm(`¿Eliminar "${archivo}"?`)) return;
+  try {
+    const res  = await fetch(`${API_CL}?file=${encodeURIComponent(archivo)}`, {
+      method: 'DELETE', headers: authHeaders(),
+    });
+    const data = await res.json();
+    if (data.success) {
+      showToast('🗑 Logo eliminado', 'success');
+      clLogos = clLogos.filter(c => c.archivo !== archivo);
+      clRender();
+      const total = clLogos.length;
+      document.getElementById('clStat').textContent = `${total} logo${total !== 1 ? 's' : ''}`;
+      const badge = document.getElementById('badge-clientes');
+      if (badge) badge.textContent = total;
+    } else {
+      showToast('Error: ' + data.error, 'error');
+    }
+  } catch { showToast('Error de red', 'error'); }
+}
+</script>
+</body>
+</html>

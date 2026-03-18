@@ -1,0 +1,382 @@
+<div class="featured-visual gallery-carousel" id="galleryCarousel">
+
+  <!-- Slides -->
+  <div class="gc-track">
+    <div class="gc-slide active">
+      <img src="assets/img/gallery/foto-01.jpg" alt="Trabajo 1" loading="eager">
+      <div class="gc-caption">Descripción foto 1</div>
+    </div>
+    <div class="gc-slide">
+      <img src="assets/img/gallery/foto-02.jpg" alt="Trabajo 2" loading="lazy">
+      <div class="gc-caption">Descripción foto 2</div>
+    </div>
+    <div class="gc-slide">
+      <img src="assets/img/gallery/foto-03.jpg" alt="Trabajo 3" loading="lazy">
+      <div class="gc-caption">Descripción foto 3</div>
+    </div>
+    <div class="gc-slide">
+      <img src="assets/img/gallery/foto-04.jpg" alt="Trabajo 4" loading="lazy">
+      <div class="gc-caption">Descripción foto 4</div>
+    </div>
+    <div class="gc-slide">
+      <img src="assets/img/gallery/foto-05.jpg" alt="Trabajo 5" loading="lazy">
+      <div class="gc-caption">Descripción foto 5</div>
+    </div>
+    <div class="gc-slide">
+      <img src="assets/img/gallery/foto-06.jpg" alt="Trabajo 6" loading="lazy">
+      <div class="gc-caption">Descripción foto 6</div>
+    </div>
+    <div class="gc-slide">
+      <img src="assets/img/gallery/foto-07.jpg" alt="Trabajo 7" loading="lazy">
+      <div class="gc-caption">Descripción foto 7</div>
+    </div>
+    <div class="gc-slide">
+      <img src="assets/img/gallery/foto-08.jpg" alt="Trabajo 8" loading="lazy">
+      <div class="gc-caption">Descripción foto 8</div>
+    </div>
+    <div class="gc-slide">
+      <img src="assets/img/gallery/foto-09.jpg" alt="Trabajo 9" loading="lazy">
+      <div class="gc-caption">Descripción foto 9</div>
+    </div>
+    <div class="gc-slide">
+      <img src="assets/img/gallery/foto-10.jpg" alt="Trabajo 10" loading="lazy">
+      <div class="gc-caption">Descripción foto 10</div>
+    </div>
+    <div class="gc-slide">
+      <img src="assets/img/gallery/foto-11.jpg" alt="Trabajo 11" loading="lazy">
+      <div class="gc-caption">Descripción foto 11</div>
+    </div>
+    <div class="gc-slide">
+      <img src="assets/img/gallery/foto-12.jpg" alt="Trabajo 12" loading="lazy">
+      <div class="gc-caption">Descripción foto 12</div>
+    </div>
+  </div>
+
+  <!-- Flechas de navegación -->
+  <button class="gc-btn gc-prev" aria-label="Anterior">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+  </button>
+  <button class="gc-btn gc-next" aria-label="Siguiente">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"/>
+    </svg>
+  </button>
+
+  <!-- Contador -->
+  <div class="gc-counter">
+    <span class="gc-current">1</span>
+    <span class="gc-sep">/</span>
+    <span class="gc-total">12</span>
+  </div>
+
+  <!-- ★ NUEVO: Barra de progreso autoplay -->
+  <div class="gc-progress"><div class="gc-progress-bar"></div></div>
+
+  <!-- ★ NUEVO: Botón pausa/play -->
+  <button class="gc-playpause" aria-label="Pausar">
+    <svg class="ic-pause" viewBox="0 0 24 24" width="11" height="11" fill="currentColor">
+      <rect x="5" y="3" width="4" height="18" rx="1"/>
+      <rect x="15" y="3" width="4" height="18" rx="1"/>
+    </svg>
+    <svg class="ic-play" viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="display:none">
+      <polygon points="5,3 19,12 5,21"/>
+    </svg>
+  </button>
+
+  <!-- Puntos indicadores -->
+  <div class="gc-dots"></div>
+
+</div>
+
+
+<!-- ============================================================
+     CSS
+     ============================================================ -->
+<style>
+/* --- Contenedor principal --- */
+.featured-visual.gallery-carousel {
+  position: relative;
+  width: 400px;
+  height: 320px;
+  overflow: hidden;
+  background: #0D1B2A;
+  border: 1px solid rgba(107, 124, 138, 0.25);
+  border-radius: 4px;
+  user-select: none;
+}
+
+/* --- Track --- */
+.gc-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- Cada slide --- */
+.gc-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.gc-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* --- Imagen --- */
+.gc-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* --- Caption --- */
+.gc-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 28px 16px 10px;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(200, 214, 224, 0.85);
+  background: linear-gradient(to top, rgba(8,14,22,0.85) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ★ NUEVO: Barra de progreso */
+.gc-progress {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: rgba(107, 124, 138, 0.15);
+  z-index: 20;
+}
+.gc-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #1E6CA8, #2E8BCE);
+}
+
+/* --- Botones flecha --- */
+.gc-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(107, 124, 138, 0.35);
+  background: rgba(13, 27, 42, 0.75);
+  color: rgba(200, 214, 224, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.gc-btn:hover {
+  background: rgba(46, 139, 206, 0.3);
+  border-color: rgba(46, 139, 206, 0.6);
+  transform: translateY(-50%) scale(1.08);
+}
+.gc-btn:active { transform: translateY(-50%) scale(0.96); }
+.gc-prev { left: 10px; }
+.gc-next { right: 10px; }
+
+/* --- Contador --- */
+.gc-counter {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(200, 214, 224, 0.6);
+  background: rgba(8, 14, 22, 0.6);
+  padding: 3px 8px;
+  border-radius: 20px;
+  border: 1px solid rgba(107, 124, 138, 0.2);
+  z-index: 10;
+}
+.gc-current { color: rgba(200, 214, 224, 0.95); }
+
+/* ★ NUEVO: Botón play/pause */
+.gc-playpause {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(107, 124, 138, 0.3);
+  background: rgba(8, 14, 22, 0.6);
+  color: rgba(200, 214, 224, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 15;
+  opacity: 0;
+  transition: opacity 0.2s, background 0.2s;
+}
+.gallery-carousel:hover .gc-playpause { opacity: 1; }
+.gc-playpause:hover { background: rgba(46, 139, 206, 0.3); }
+
+/* --- Puntos indicadores --- */
+.gc-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  z-index: 10;
+  max-width: 360px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.gc-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(107, 124, 138, 0.4);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.25s, transform 0.25s;
+  flex-shrink: 0;
+}
+.gc-dot.active {
+  background: rgba(46, 139, 206, 0.9);
+  transform: scale(1.4);
+}
+.gc-dot:hover { background: rgba(200, 214, 224, 0.6); }
+</style>
+
+
+<!-- ============================================================
+     JS
+     ============================================================ -->
+<script>
+(function () {
+
+  const INTERVALO = 5000; // ← cambia aquí la velocidad (ms)
+
+  const carousel  = document.getElementById('galleryCarousel');
+  if (!carousel) return;
+
+  const slides    = Array.from(carousel.querySelectorAll('.gc-slide'));
+  const dotsWrap  = carousel.querySelector('.gc-dots');
+  const prevBtn   = carousel.querySelector('.gc-prev');
+  const nextBtn   = carousel.querySelector('.gc-next');
+  const currentEl = carousel.querySelector('.gc-current');
+  const totalEl   = carousel.querySelector('.gc-total');
+  const ppBtn     = carousel.querySelector('.gc-playpause');
+  const bar       = carousel.querySelector('.gc-progress-bar');
+  const icPause   = ppBtn.querySelector('.ic-pause');
+  const icPlay    = ppBtn.querySelector('.ic-play');
+
+  let current = 0;
+  let playing = true;
+  let timer   = null;
+  const total = slides.length;
+
+  totalEl.textContent = total;
+
+  // Crear dots dinámicamente
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'gc-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `Foto ${i + 1}`);
+    dot.addEventListener('click', () => { goTo(i); resetTimer(); });
+    dotsWrap.appendChild(dot);
+  });
+
+  const dots = Array.from(dotsWrap.querySelectorAll('.gc-dot'));
+
+  /* ── Navegación ── */
+  function goTo(index) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (index + total) % total;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    currentEl.textContent = current + 1;
+  }
+
+  /* ── Barra de progreso ── */
+  function startProgress() {
+    bar.style.transition = 'none';
+    bar.style.width = '0%';
+    void bar.offsetWidth; // fuerza reflow
+    bar.style.transition = `width ${INTERVALO}ms linear`;
+    bar.style.width = '100%';
+  }
+  function pauseProgress() {
+    const pct = (parseFloat(getComputedStyle(bar).width) / carousel.offsetWidth) * 100;
+    bar.style.transition = 'none';
+    bar.style.width = pct + '%';
+  }
+
+  /* ── Auto-play ── */
+  function startTimer() {
+    clearInterval(timer);
+    timer = setInterval(() => { goTo(current + 1); startProgress(); }, INTERVALO);
+    startProgress();
+  }
+  function resetTimer() {
+    if (!playing) return;
+    clearInterval(timer);
+    startTimer();
+  }
+
+  /* ── Play / Pause ── */
+  function togglePlay() {
+    playing = !playing;
+    icPause.style.display = playing ? '' : 'none';
+    icPlay.style.display  = playing ? 'none' : '';
+    ppBtn.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
+    if (playing) { startTimer(); }
+    else         { clearInterval(timer); pauseProgress(); }
+  }
+
+  /* ── Eventos ── */
+  prevBtn.addEventListener('click', () => { goTo(current - 1); resetTimer(); });
+  nextBtn.addEventListener('click', () => { goTo(current + 1); resetTimer(); });
+  ppBtn.addEventListener('click', togglePlay);
+
+  // Pausa al hacer hover
+  carousel.addEventListener('mouseenter', () => { if (playing) { clearInterval(timer); pauseProgress(); } });
+  carousel.addEventListener('mouseleave', () => { if (playing) startTimer(); });
+
+  // Swipe táctil
+  let tx = 0;
+  carousel.addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; }, { passive: true });
+  carousel.addEventListener('touchend',   e => {
+    const diff = tx - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) { goTo(diff > 0 ? current + 1 : current - 1); resetTimer(); }
+  }, { passive: true });
+
+  // Teclado
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft')  { goTo(current - 1); resetTimer(); }
+    if (e.key === 'ArrowRight') { goTo(current + 1); resetTimer(); }
+  });
+
+  // Arrancar
+  startTimer();
+
+})();
+</script>

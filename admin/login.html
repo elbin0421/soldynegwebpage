@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLDYMEG — Panel Administrativo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+
+  <!-- Animated background grid -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- Corner decorations -->
+  <div class="corner corner--tl"></div>
+  <div class="corner corner--br"></div>
+
+  <main class="login-wrap">
+
+    <!-- Left panel — branding -->
+    <div class="brand-panel">
+      <div class="brand-content">
+        <div class="brand-badge">Sistema de Gestión</div>
+
+        <div class="brand-logo">
+          <div class="logo-hex">
+            <svg viewBox="0 0 60 60" width="60" height="60" fill="none">
+              <polygon points="30,2 56,17 56,43 30,58 4,43 4,17"
+                fill="#1E6CA8" opacity="0.9"/>
+              <polygon points="30,8 50,19 50,41 30,52 10,41 10,19"
+                fill="#080E16"/>
+              <polygon points="30,14 44,21 44,39 30,46 16,39 16,21"
+                fill="#2E8BCE" opacity="0.5"/>
+              <circle cx="30" cy="30" r="8" fill="#1E6CA8"/>
+              <circle cx="30" cy="30" r="4" fill="#E8F0F5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">SOLDYMEG</div>
+            <div class="brand-sub">Servicios Estructurales</div>
+          </div>
+        </div>
+
+        <div class="brand-divider"></div>
+
+        <div class="brand-stats">
+          <div class="bstat">
+            <span class="bstat-n">9</span>
+            <span class="bstat-l">Tablas DB</span>
+          </div>
+          <div class="bstat-sep"></div>
+          <div class="bstat">
+            <span class="bstat-n">4</span>
+            <span class="bstat-l">Módulos API</span>
+          </div>
+          <div class="bstat-sep"></div>
+          <div class="bstat">
+            <span class="bstat-n">v1.0</span>
+            <span class="bstat-l">Versión</span>
+          </div>
+        </div>
+
+        <div class="brand-modules">
+          <div class="module-item">
+            <span class="module-dot"></span>
+            <span>Gestión de Cotizaciones</span>
+          </div>
+          <div class="module-item">
+            <span class="module-dot"></span>
+            <span>Clientes Registrados</span>
+          </div>
+          <div class="module-item">
+            <span class="module-dot"></span>
+            <span>Analítica de Visitas</span>
+          </div>
+          <div class="module-item">
+            <span class="module-dot"></span>
+            <span>Editor de Contenido</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom brand bar -->
+      <div class="brand-footer">
+        <span>© 2025 SOLDYMEG</span>
+        <span class="brand-footer-sep">·</span>
+        <span>Panel Administrativo</span>
+      </div>
+    </div>
+
+    <!-- Right panel — login form -->
+    <div class="form-panel">
+      <div class="form-card">
+
+        <div class="form-header">
+          <div class="form-label">Acceso Restringido</div>
+          <h1 class="form-title">Iniciar<br><span>Sesión</span></h1>
+          <p class="form-desc">Ingresa tus credenciales para acceder al panel de administración.</p>
+        </div>
+
+        <!-- Alert messages -->
+        <div id="msg-error"   class="alert alert--error"   style="display:none;"></div>
+        <div id="msg-success" class="alert alert--success" style="display:none;"></div>
+
+        <form id="login-form" novalidate>
+
+          <div class="field-group">
+            <label for="email">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              Correo Electrónico
+            </label>
+            <div class="input-wrap">
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="admin@soldymeg.com"
+                autocomplete="email"
+                required
+              >
+              <div class="input-line"></div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="password">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0110 0v4"/>
+              </svg>
+              Contraseña
+            </label>
+            <div class="input-wrap">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="••••••••••••"
+                autocomplete="current-password"
+                required
+              >
+              <button type="button" class="toggle-pass" id="toggle-pass" aria-label="Mostrar contraseña">
+                <svg id="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+              <div class="input-line"></div>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-wrap">
+              <input type="checkbox" name="remember" id="remember">
+              <span class="checkbox-custom"></span>
+              <span class="checkbox-label">Mantener sesión</span>
+            </label>
+            <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <button type="submit" class="btn-login" id="btn-login">
+            <span class="btn-text">Ingresar al Panel</span>
+            <span class="btn-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/>
+                <polyline points="10 17 15 12 10 7"/>
+                <line x1="15" y1="12" x2="3" y2="12"/>
+              </svg>
+            </span>
+            <span class="btn-loader" style="display:none;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              </svg>
+            </span>
+          </button>
+
+        </form>
+
+        <div class="form-footer">
+          <a href="../index.html" class="back-link">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+            </svg>
+            Volver al sitio
+          </a>
+          <span class="form-footer-sep">·</span>
+          <span class="form-footer-info">Solo personal autorizado</span>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+<script src="../js/login.js"></script>
+</body>
+</html>

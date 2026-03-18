@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>SOLDYMEG — Diagnóstico de Conexión</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#080E16; color:#E8F0F5; font-family:monospace; padding:32px; }
+  h1 { font-family:sans-serif; font-size:20px; color:#2E8BCE; margin-bottom:24px; }
+  .test { background:#0D1B2A; border:1px solid rgba(200,214,224,0.15); border-left:3px solid #555; padding:14px 18px; margin-bottom:12px; }
+  .test.ok    { border-left-color:#2ECC8B; }
+  .test.fail  { border-left-color:#E05555; }
+  .test.warn  { border-left-color:#E87D0C; }
+  .test-title { font-size:13px; font-weight:bold; margin-bottom:6px; }
+  .test-body  { font-size:12px; color:#8BA0B0; white-space:pre-wrap; word-break:break-all; }
+  .badge { display:inline-block; padding:2px 8px; font-size:10px; border-radius:2px; margin-left:8px; }
+  .badge-ok   { background:rgba(46,204,139,0.15); color:#2ECC8B; }
+  .badge-fail { background:rgba(224,85,85,0.15);  color:#E05555; }
+  .badge-warn { background:rgba(232,125,12,0.15); color:#E87D0C; }
+</style>
+</head>
+<body>
+<h1>🔧 SOLDYMEG — Diagnóstico de Conexión</h1>
+<p style="color:#8BA0B0;margin-bottom:24px;font-size:13px">Verifica que la BD y la API estén funcionando correctamente en XAMPP</p>
+<div id="results"></div>
+
+<script>
+const BASE = '../backend/api';
+const results = document.getElementById('results');
+
+function addTest(title, status, body) {
+  const cls   = status === 'ok' ? 'ok' : status === 'warn' ? 'warn' : 'fail';
+  const label = status === 'ok' ? '✓ OK' : status === 'warn' ? '⚠ AVISO' : '✗ ERROR';
+  const badgeCls = 'badge-' + cls;
+  const div = document.createElement('div');
+  div.className = 'test ' + cls;
+  div.innerHTML = `<div class="test-title">${title}<span class="badge ${badgeCls}">${label}</span></div>` +
+                  `<div class="test-body">${typeof body === 'string' ? body : JSON.stringify(body, null, 2)}</div>`;
+  results.appendChild(div);
+}
+
+async function run() {
+  // 1. Verificar URL base
+  addTest('URL de la página', 'ok', 'Cargando desde: ' + window.location.href);
+
+  // 2. Ping al API contenido
+  const endpoints = [
+    { name: 'Hero (contenido_hero)', url: BASE + '/contenido.php?seccion=hero' },
+    { name: 'Servicios (contenido_servicios)', url: BASE + '/contenido.php?seccion=servicios' },
+    { name: 'Nosotros (contenido_nosotros)', url: BASE + '/contenido.php?seccion=nosotros' },
+    { name: 'Proceso (contenido_proceso)', url: BASE + '/contenido.php?seccion=proceso' },
+    { name: 'Contacto (contenido_contacto)', url: BASE + '/contenido.php?seccion=contacto' },
+  ];
+
+  for (const ep of endpoints) {
+    try {
+      const res  = await fetch(ep.url);
+      const text = await res.text();
+      let parsed;
+      try { parsed = JSON.parse(text); } catch { parsed = null; }
+
+      if (!res.ok) {
+        addTest(ep.name, 'fail', `HTTP ${res.status}\nRespuesta: ${text.slice(0,300)}`);
+      } else if (!parsed) {
+        addTest(ep.name, 'fail', `Respuesta no es JSON válido:\n${text.slice(0,300)}`);
+      } else if (!parsed.success) {
+        addTest(ep.name, 'fail', `API devolvió error: ${parsed.error || 'desconocido'}`);
+      } else if (!parsed.data) {
+        addTest(ep.name, 'warn', `API OK pero data es null — ¿tabla vacía?\nRevisa que el SQL de datos iniciales se importó.`);
+      } else {
+        const preview = JSON.stringify(parsed.data).slice(0, 200);
+        addTest(ep.name, 'ok', `Datos recibidos correctamente:\n${preview}...`);
+      }
+    } catch (e) {
+      addTest(ep.name, 'fail',
+        `No se pudo conectar: ${e.message}\n\n` +
+        `Posibles causas:\n` +
+        `• Apache no está corriendo en XAMPP\n` +
+        `• El archivo está en la carpeta equivocada\n` +
+        `• La ruta no es: htdocs/soldymeg/\n` +
+        `URL intentada: ${ep.url}`
+      );
+    }
+  }
+
+  // 3. Verificar cotizaciones
+  try {
+    const res  = await fetch(BASE + '/cotizaciones.php?limit=1');
+    const json = await res.json();
+    if (json.success) {
+      addTest('API Cotizaciones', 'ok', 'Endpoint funcionando. Registros: ' + (json.data?.length ?? 0));
+    } else {
+      addTest('API Cotizaciones', 'fail', json.error || 'error desconocido');
+    }
+  } catch(e) {
+    addTest('API Cotizaciones', 'fail', e.message);
+  }
+
+  // 4. Resumen
+  const fails = document.querySelectorAll('.test.fail').length;
+  const warns = document.querySelectorAll('.test.warn').length;
+  if (fails === 0 && warns === 0) {
+    addTest('✅ RESULTADO FINAL', 'ok', 'Todo funciona correctamente. El sitio cargará datos dinámicos desde la BD.');
+  } else if (fails === 0) {
+    addTest('⚠ RESULTADO FINAL', 'warn', `${warns} aviso(s). Revisa las tablas marcadas — puede que falten datos iniciales en la BD.`);
+  } else {
+    addTest('✗ RESULTADO FINAL', 'fail',
+      `${fails} error(s) encontrado(s).\n\n` +
+      `PASOS PARA SOLUCIONAR:\n` +
+      `1. Abre XAMPP Control Panel → verifica que Apache y MySQL están RUNNING (verde)\n` +
+      `2. Abre phpMyAdmin: http://localhost/phpmyadmin\n` +
+      `3. Importa el archivo: soldymeg/database/soldymeg_schema.sql\n` +
+      `4. Verifica que la carpeta del proyecto está en: C:\\xampp\\htdocs\\soldymeg\\\n` +
+      `5. Recarga esta página`
+    );
+  }
+}
+
+run();
+</script>
+</body>
+</html>
